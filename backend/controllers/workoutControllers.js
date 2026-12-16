@@ -1,4 +1,4 @@
-const Workout = require('../models/workoutModel')
+const Workout = require('../models/Workout')
 const mongoose = require('mongoose')
 
 // GET all workouts
@@ -82,7 +82,7 @@ const updateWorkout = async (req, res) => {
     const workout = await Workout.findByIdAndUpdate(
       id,
       { ...req.body },
-      { new: true, runValidators: true } // 🔥 important
+      { new: true, runValidators: true }
     )
 
     if (!workout) {
